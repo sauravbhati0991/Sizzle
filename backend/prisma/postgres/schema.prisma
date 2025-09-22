@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/postgres"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("POSTGRES_URL")
+}
+
+model Restaurant {
+  restaurant_id Int      @id
+  city          String
+  name          String
+  rating        String
+  rating_count  String
+  cuisine       String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  address       String
+  managers      Int[] @default([]) 
+}
+
+enum Role {
+  customer
+  manager
+  admin
+}
+
+model User {
+  userId         String    @id @default(uuid())
+  first_name     String
+  last_name      String
+  username       String    @unique
+  email          String    @unique
+  phone          Int       @unique
+  role           Role      @default(customer)
+  orderIds       Int[]     @default([])  // for customers
+  restaurantIds  Int[]     @default([])  // for managers
+  address        String
+  city           String
+  tempCity       String
+  state          String
+  password       String
+  profilePic     String    @default("/default.png")
+  refreshToken   String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+

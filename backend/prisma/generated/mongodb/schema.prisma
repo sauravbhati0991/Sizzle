@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/mongodb"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("MONGODB_URL")
+}
+
+model Menu {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  restaurant_id Int       @unique
+  menu          Json
+  createdAt     DateTime? @default(now())
+  updatedAt     DateTime? @updatedAt
+}

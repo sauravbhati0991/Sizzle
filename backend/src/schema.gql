@@ -1,0 +1,174 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AuthResResponse {
+  message: String!
+}
+
+type City {
+  city: String!
+}
+
+input CityName {
+  cursor: String
+  search: String
+  take: Int! = 10
+}
+
+input CreateUserDto {
+  address: String!
+  city: String!
+  confirmPassword: String!
+  email: String!
+  first_name: String!
+  last_name: String!
+  password: String!
+  phone: Float!
+  restaurantIds: [Int!]
+  role: Role!
+  state: String!
+  username: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type InfiniteCity {
+  cityname: [City!]!
+  hasMore: Boolean!
+  nextCursor: String
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON @specifiedBy(url: "http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf")
+
+input LogOutDto {
+  identifier: String!
+}
+
+input LoginDto {
+  """Email / username / phone """
+  identifier: String!
+  password: String!
+}
+
+type Menu {
+  createdAt: DateTime!
+  id: String!
+  menu: JSON!
+  restaurant_id: Int!
+  updatedAt: DateTime!
+}
+
+input MenuInputFilter {
+  id: Float
+  menu: JSON
+  restaurant_id: String
+}
+
+type Mutation {
+  login(data: LoginDto!): AuthResResponse!
+  logout(data: LogOutDto!): Boolean!
+  refresh: AuthResResponse!
+  signup(data: CreateUserDto!): AuthResResponse!
+}
+
+type Query {
+  infiniteCities(input: CityName!): InfiniteCity!
+  me: SafeUser
+  menuByResId(restaurant_id: Int!): Menu!
+  menus(filter: MenuInputFilter): [Menu!]!
+  resById(restaurant_id: Int!): Restaurant!
+  restaurants(filter: RestaurantFilterInput): [Restaurant!]!
+  users(filter: UserFilterInput): [User!]!
+}
+
+type Restaurant {
+  address: String!
+  city: String!
+  createdAt: DateTime!
+  cuisine: String!
+  managers: [User]!
+  name: String!
+  rating: String!
+  rating_count: String!
+  restaurant_id: ID!
+  updatedAt: DateTime!
+}
+
+input RestaurantFilterInput {
+  city: String
+  createdAt: DateTime
+  cuisine: String
+  managers: [Int!]
+  name: String
+  rating: String
+  rating_count: String
+  restaurant_id: Int
+  updatedAt: DateTime
+}
+
+enum Role {
+  admin
+  customer
+  manager
+}
+
+type SafeUser {
+  address: String!
+  city: String!
+  createdAt: DateTime!
+  email: String!
+  first_name: String!
+  last_name: String!
+  orderIds: [Int!]!
+  phone: Float!
+  profilePic: String!
+  restaurantIds: [Int!]!
+  role: Role!
+  state: String!
+  tempCity: String!
+  updatedAt: DateTime!
+  userId: String!
+  username: String!
+}
+
+type User {
+  address: String!
+  city: String!
+  createdAt: DateTime!
+  email: String!
+  first_name: String!
+  last_name: String!
+  orderIds: [Int!]!
+  phone: Float!
+  profilePic: String!
+  restaurantIds: [Int!]!
+  role: Role!
+  state: String!
+  tempCity: String!
+  updatedAt: DateTime!
+  userId: ID!
+  username: String!
+}
+
+input UserFilterInput {
+  city: String
+  createdAt: DateTime
+  email: String
+  first_name: String
+  last_name: String
+  orderIds: [Int!]
+  phone: Float
+  restaurantIds: [Int!]
+  role: Role
+  state: String
+  updatedAt: DateTime
+  userId: String
+  username: String
+}
